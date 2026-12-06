@@ -38,3 +38,17 @@ def test_auth(client):
     assert response.status_code == 200
     token = response.json['token']
     assert token is not None
+
+
+def test_contents(client):
+    # get a fresh token then hit /contents
+    body = {'email': EMAIL, 'password': PASSWORD}
+    auth_resp = client.post('/auth',
+                            data=json.dumps(body),
+                            content_type='application/json')
+    token = auth_resp.json['token']
+
+    response = client.get('/contents',
+                          headers={'Authorization': f'Bearer {token}'})
+    assert response.status_code == 200
+    assert response.json['email'] == EMAIL
