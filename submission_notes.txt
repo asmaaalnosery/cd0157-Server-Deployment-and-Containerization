@@ -1,0 +1,16 @@
+Udacity CD0157 - Server Deployment and Containerization
+Student GitHub: https://github.com/asmaaalnosery/cd0157-Server-Deployment-and-Containerization
+
+External application URL (ELB) for reviewer testing:
+http://a7147d7116c6644d7883dee64fda1ed2-1235004709.us-east-2.elb.amazonaws.com
+
+Quick checks:
+curl http://a7147d7116c6644d7883dee64fda1ed2-1235004709.us-east-2.elb.amazonaws.com/
+curl -d "{\"email\":\"abc@xyz.com\",\"password\":\"mypwd\"}" -H "Content-Type: application/json" -X POST http://a7147d7116c6644d7883dee64fda1ed2-1235004709.us-east-2.elb.amazonaws.com/auth
+
+Region: us-east-2
+EKS cluster: simple-jwt-api
+CloudFormation stack: myFSNDstack
+GitHubUser default: asmaaalnosery
+.env_file included at repo root with JWT_SECRET placeholder (real secret is in AWS Parameter Store).
+AWS resources left running for review.

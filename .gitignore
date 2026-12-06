@@ -1,10 +1,9 @@
 .DS_Store
-.env*
 .flaskenv
 *.pyc
 *.pyo
 env/
-env*
+venv/
 dist/
 build/
 *.egg
@@ -16,8 +15,9 @@ _mailinglist
 .idea/
 docs/_build/
 __pycache__
-.env_file
 github token
+cd0157-submission-deliverables.zip
+*.zip
 
 # Coverage reports
 htmlcov/
@@ -25,7 +25,9 @@ htmlcov/
 .coverage.*
 *,cover
 
-# Direnv
+# Direnv / local secrets (keep .env_file tracked for submission)
+.env
+.env.local
 .envrc
 .direnv
 
